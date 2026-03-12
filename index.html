@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AlgoViz — Interactive visualiser for sorting, pathfinding, trees, and graph algorithms.">
+<title>AlgoViz — Algorithm Visualiser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">AlgoViz</span>
+      </div>
+      <p class="logo-sub">Algorithm Visualiser</p>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="sorting">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h12M3 18h6"/></svg>
+        Sorting
+      </button>
+      <button class="nav-tab" data-tab="pathfinding">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-5"/></svg>
+        Pathfinding
+      </button>
+      <button class="nav-tab" data-tab="trees">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v6m-4 3H4m16 0h-4m-4 0v6m0 0h4m-4 0H8"/><circle cx="12" cy="12" r="2"/><circle cx="8" cy="21" r="2"/><circle cx="16" cy="21" r="2"/><circle cx="12" cy="3" r="2"/></svg>
+        Trees
+      </button>
+      <button class="nav-tab" data-tab="graphs">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 6h10M5 8v8m14-8v8M7 18h10"/></svg>
+        Graphs
+      </button>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="https://github.com/Goward0/algoviz" target="_blank" class="github-link">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="16"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/></svg>
+        Source Code
+      </a>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- PLAYBACK CONTROLS (shared across all tabs) -->
+    <div class="controls-bar">
+      <div class="controls-left">
+        <button class="ctrl-btn" id="btnReset" title="Reset">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 12a9 9 0 1 1 3 6.7"/><polyline points="3 7 3 13 9 13"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btnStepBack" title="Step Back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="ctrl-btn primary" id="btnPlayPause" title="Play / Pause">
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,3 20,12 6,21"/></svg>
+          <svg class="icon-pause hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="3" width="4" height="18"/><rect x="15" y="3" width="4" height="18"/></svg>
+        </button>
+        <button class="ctrl-btn" id="btnStepForward" title="Step Forward">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <div class="controls-center">
+        <span class="step-counter" id="stepCounter">Step 0 / 0</span>
+      </div>
+
+      <div class="controls-right">
+        <label class="speed-label">Speed</label>
+        <input type="range" id="speedSlider" class="speed-slider" min="1" max="100" value="50">
+      </div>
+    </div>
+
+    <!-- TAB PANELS -->
+    <div class="tab-panel active" id="panel-sorting">
+      <div class="panel-header">
+        <div class="panel-title-row">
+          <h2>Sorting Algorithms</h2>
+          <div class="panel-actions">
+            <select id="sortAlgo" class="select">
+              <option value="bubble">Bubble Sort</option>
+              <option value="selection">Selection Sort</option>
+              <option value="insertion">Insertion Sort</option>
+              <option value="merge">Merge Sort</option>
+              <option value="quick">Quick Sort</option>
+            </select>
+            <label class="size-label">Size</label>
+            <input type="range" id="sortSize" class="size-slider" min="8" max="80" value="32">
+            <button class="btn-generate" id="sortGenerate">Randomise</button>
+          </div>
+        </div>
+      </div>
+      <div class="canvas-container">
+        <div class="bar-chart" id="sortCanvas"></div>
+      </div>
+      <div class="info-strip" id="sortInfo">
+        <span class="info-tag">Comparisons: <strong id="sortComparisons">0</strong></span>
+        <span class="info-tag">Swaps: <strong id="sortSwaps">0</strong></span>
+        <span class="info-tag">Time: <strong id="sortComplexity">—</strong></span>
+        <span class="info-tag">Space: <strong id="sortSpace">—</strong></span>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-pathfinding">
+      <div class="panel-header">
+        <div class="panel-title-row">
+          <h2>Pathfinding</h2>
+          <div class="panel-actions">
+            <select id="pathAlgo" class="select">
+              <option value="bfs">Breadth-First Search</option>
+              <option value="dfs">Depth-First Search</option>
+              <option value="dijkstra">Dijkstra's Algorithm</option>
+              <option value="astar">A* Search</option>
+            </select>
+            <button class="btn-generate" id="pathClear">Clear Walls</button>
+            <button class="btn-generate" id="pathMaze">Generate Maze</button>
+          </div>
+        </div>
+        <p class="panel-hint">Click to place walls. Drag the <span class="hint-start">●</span> start and <span class="hint-end">●</span> end nodes.</p>
+      </div>
+      <div class="canvas-container">
+        <div class="grid-canvas" id="pathCanvas"></div>
+      </div>
+      <div class="info-strip" id="pathInfo">
+        <span class="info-tag">Visited: <strong id="pathVisited">0</strong></span>
+        <span class="info-tag">Path Length: <strong id="pathLength">0</strong></span>
+        <span class="info-tag">Time: <strong id="pathComplexity">—</strong></span>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-trees">
+      <div class="panel-header">
+        <div class="panel-title-row">
+          <h2>Binary Search Trees</h2>
+          <div class="panel-actions">
+            <select id="treeAction" class="select">
+              <option value="insert">Insert</option>
+              <option value="delete">Delete</option>
+              <option value="search">Search</option>
+              <option value="inorder">In-Order Traversal</option>
+              <option value="preorder">Pre-Order Traversal</option>
+              <option value="postorder">Post-Order Traversal</option>
+            </select>
+            <input type="number" id="treeValue" class="num-input" placeholder="Value" min="0" max="999">
+            <button class="btn-generate" id="treeRun">Run</button>
+            <button class="btn-generate" id="treeClear">Clear Tree</button>
+          </div>
+        </div>
+      </div>
+      <div class="canvas-container">
+        <canvas id="treeCanvas"></canvas>
+      </div>
+      <div class="info-strip" id="treeInfo">
+        <span class="info-tag">Nodes: <strong id="treeNodes">0</strong></span>
+        <span class="info-tag">Height: <strong id="treeHeight">0</strong></span>
+        <span class="info-tag">Operation: <strong id="treeOp">—</strong></span>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="panel-graphs">
+      <div class="panel-header">
+        <div class="panel-title-row">
+          <h2>Graph Algorithms</h2>
+          <div class="panel-actions">
+            <select id="graphAlgo" class="select">
+              <option value="bfs">Breadth-First Search</option>
+              <option value="dfs">Depth-First Search</option>
+              <option value="topological">Topological Sort</option>
+            </select>
+            <select id="graphPreset" class="select">
+              <option value="small">Small Graph (6 nodes)</option>
+              <option value="medium">Medium Graph (10 nodes)</option>
+              <option value="directed">Directed (DAG)</option>
+            </select>
+            <button class="btn-generate" id="graphGenerate">Generate</button>
+          </div>
+        </div>
+        <p class="panel-hint">Click a node to set the start vertex for traversal.</p>
+      </div>
+      <div class="canvas-container">
+        <canvas id="graphCanvas"></canvas>
+      </div>
+      <div class="info-strip" id="graphInfo">
+        <span class="info-tag">Visited: <strong id="graphVisited">0</strong></span>
+        <span class="info-tag">Order: <strong id="graphOrder">—</strong></span>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Scripts -->
+<script src="js/core/controller.js"></script>
+<script src="js/visualisers/sorting.js"></script>
+<script src="js/visualisers/pathfinding.js"></script>
+<script src="js/visualisers/trees.js"></script>
+<script src="js/visualisers/graphs.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
